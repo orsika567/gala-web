@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Gala Sunetului</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px;
+}
+
+.btn {
+    background: #3498db;
+    color: white;
+    padding: 20px;
+    width: 200px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #2980b9;
+}
+
+#info {
+    margin-top: 30px;
+    padding: 20px;
+}
+
+#info img {
+    margin-top: 15px;
+    width: 300px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Gala Sunetului</h1>
+
+<div class="buttons">
+    <div class="btn" onclick="showBand('b1')">Szentegyházi Gold Band</div>
+    <div class="btn" onclick="showBand('b2')">Csíkszentsimoni Ifjúsági Fúvószenekar</div>
+    <div class="btn" onclick="showBand('b3')">Hunor Román</div>
+    <div class="btn" onclick="showBand('b4')">Tamás Balázs</div>
+    <div class="btn" onclick="showBand('b5')">Hathor</div>
+    <div class="btn" onclick="showBand('b6')">Sponsori</div>
+    <div class="btn" onclick="showBand('b7')">Echipa evenimentului</div>
+</div>
+
+<div id="info">
+    <p>Válassz egy formációt</p>
+</div>
+
+<script>
+const bands = {
+    b1: "<h2>Szentegyházi Gold Band</h2><p>Szentegyházi Gold Band este o fanfară tânără și dinamică, înființată în anul 2012 în Sâncrăieni (Szentegyháza). Membrii săi sunt în mare parte muzicieni tineri cu experiență, mulți provenind din Filaromonia de Copii din localitate, având astfel un parcurs muzical solid. Particularitatea formației este faptul că prelucrează piese moderne și cunoscute de muzică ușoară pentru instrumente de suflat, oferind un sunet unic și plin de energie la fiecare apariție. Repertoriul lor include atât muzică tradițională, cât și modernă, ceea ce face ca spectacolul lor să fie atractiv pentru toate vârstele. De-a lungul anilor au susținut numeroase concerte și au participat la festivaluri, interpretând peste o sută de piese, acumulând astfel o experiență importantă pe scenă.</p><img src='GB.jpg'><img src='GB (2).jpg'>",
+    b2: "<h2>Csíkszentsimoni Ifjúsági Fúvószenekar</h2><p>Formația de fanfară a tinerilor din Ciucsângeorgiu este o comunitate tânără și dinamică, înființată în anul 2008 la inițiativa administrației locale. De atunci s-a dezvoltat constant și s-a extins, ajungând astăzi la zeci de tineri muzicieni care învață și evoluează împreună cu multă pasiune și perseverență. Repertoriul formației este foarte variat: interpretează muzică de film, marșuri, prelucrări de folclor, piese de jazz și muzică ușoară, precum și melodii cunoscute românești și internaționale. Datorită acestui lucru, concertele lor sunt atractive și plăcute pentru toate categoriile de vârstă. Scopul formației este de a-i ajuta pe tineri să îndrăgească muzica, să se dezvolte într-un mediu de echipă și să ofere publicului experiențe muzicale de calitate. De-a lungul timpului, au susținut concerte în mai multe localități și în străinătate, devenind una dintre cele mai cunoscute fanfare de tineret din regiune.</p><img src='CSIF.jpg'><img src='csif (2).jpg'>",
+    b3: "<h2>Hunor Román</h2><p>Román Hunor este un tânăr muzician din Ciucsângeorgiu, cunoscut ca prim-violonist al formației „Kedves”. Pasiunea lui pentru muzică a început încă din copilărie, iar deși la început nu a reușit să intre la cursuri de vioară, nu a renunțat și a continuat să învețe.A studiat la Liceul de Artă „Nagy István” din Miercurea Ciuc, apoi la Universitatea Creștină Partium din Oradea, unde s-a specializat în pedagogie muzicală. De-a lungul timpului, a cântat în mai multe ansambluri și a colaborat cu diferite grupuri de dansuri populare. Pentru el, muzica populară nu este doar o meserie, ci și o legătură importantă cu tradițiile și rădăcinile sale. El consideră că muzica și dansul ajută la dezvoltarea tinerilor și la formarea unor valori importante.Román Hunor este activ atât ca interpret, cât și ca profesor, dorind să transmită mai departe dragostea pentru muzica populară. A avut concerte în mai multe țări și își dorește să rămână un muzician activ și dedicat și în viitor.</p><img src='roman hunor 1.jpg'><img src='roman hunor 2.jpg'>",
+    b4: "<h2>Tamás Balázs</h2><p>Tamás Balázs este un tânăr cântăreț talentat din Miercurea Ciuc, care a fost anterior membru al trupei Kliens. Încă din copilărie s-a remarcat interesul său pentru muzică, iar de atunci se dezvoltă continuu ca artist. După experiența acumulată în trupă, a decis să înceapă o carieră solo și să-și urmeze propriul drum. Stilul său se caracterizează prin energie, naturalețe și o atmosferă plăcută, reușind astfel să creeze ușor o legătură cu publicul. Pentru el, muzica nu este doar un hobby, ci și o formă de exprimare, iar scopul său este să transmită piesele și mesajul său către cât mai mulți oameni.</p><img src='Tam.B.jpg'>",
+    b5: "<h2>Hathor</h2><p>Hathor este o trupă din Miercurea Ciuc, formată din tineri muzicieni talentați. Membrii trupei studiază la școala de arte locală, unde nu doar învață, ci se dezvoltă și cântând împreună. Trupa a fost înființată în cadrul școlii, fiind uniți de interesul comun și de pasiunea pentru muzică. De atunci, lucrează constant pentru a oferi prestații din ce în ce mai bune. Muzica lor este energică și dinamică, iar scopul lor este să creeze o atmosferă plăcută pentru public. Prin concertele lor, acumulează tot mai multă experiență și încearcă să se facă cunoscuți în cât mai multe locuri.</p><img src='hathor.jpg'><img src='hathor1.jpg'>",
+    b6: "<h2>Sponsori</h2><p>Premii la tombolă</p><div>Hotel Fenyő: 2 vouchere spa pentru 2 persoane</div><div>Stone Age Climbing Space: 3 abonamente a câte 5 intrări</div><div>Pista de bob Ski Gyimes: 3 pachete a câte 4 coborâri</div><div>Ride More Center: 5 abonamente a câte 4 intrări</div><div>Zete Karting: 3 bilete de acces</div><div>Lidl: 5 vouchere de cumpărături în valoare de 70 lei</div><div>DM: 3 vouchere în valoare de 50 lei</div><div>Málna: 2 vouchere în valoare de 35 lei</div></div><img src='sp.jpg'><img src='sp2.jpg'>",
+    b7: "<h2>Echipa evenimentului</h2><p>Suntem o echipă formată din cinci membri entuziaști, care lucrează împreună pentru a organiza un eveniment special. Gala Sunetului nu este doar despre divertisment, ci are și un scop important: o inițiativă caritabilă din ale cărei fonduri dorim să lansăm un radio școlar în cadrul școlii noastre. Scopul nostru este să organizăm un eveniment în care publicul să se simtă bine, sprijinind în același timp o cauză utilă. Depunem multă muncă și energie în organizare, pentru ca fiecare detaliu să fie pus la punct, iar artiștii și sponsorii să contribuie împreună la realizarea unei seri de neuitat. Gala oferă oportunitatea ca întreaga comunitate să se unească și să contribuie la realizarea unui proiect care va aduce valoare pe termen lung școlii noastre.</p><img src='csoport.jpg'>"
+};
+
+function showBand(band) {
+    document.getElementById("info").innerHTML = bands[band];
+}
+</script>
+
+</body>
+</html>
